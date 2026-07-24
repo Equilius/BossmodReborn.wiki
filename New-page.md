@@ -2,6 +2,7 @@
 It's very common for components to clear up a group of AOEs by just listening for a single event cast to remove all the AOEs at the same time, since they resolve at essentially the same time. While this is generally a completely fine way of cleaning up AOEs, I dislike it for multiple reasons since I think we should only remove that particular AOE when it actually resolves.
 
 ### Example
+For context, some components will clean up a group of AOEs like this, where maybe 8 small AOE puddles resolve at the same time.
 ```c#
 public override void OnEventCast(Actor caster, ActorCastEvent spell) {
     if ((AID)spell.Action.ID == AID.SpellExample) {
