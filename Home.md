@@ -1,44 +1,36 @@
 # Knockback AI Tips
 ## Checking knockback arena map bounds
-
 ```c#
 public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) {
+    foreach (var src in Sources(slot, actor)) {
+        if (!IsImmune(slot, src.Activation)) {
+            var origin = src.Origin;
+            var center = Arena.Center;
+            var bounds = Arena.Bounds;
 
+            hints.AddForbiddenZone(p => {
+                var direction = (p - origin).Normalized();
+                var proj = p + direction * 20.0f;
+
+                return !bounds.Contains(proj - center);
+            }, src.Activation);
+        }
+    }
 }
 ```
 
-    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) {
-        foreach (var src in Sources(slot, actor)) {
-            if (!IsImmune(slot, src.Activation)) {
-                var origin = src.Origin;
-                var center = Arena.Center;
-                var bounds = Arena.Bounds;
+## Checking knockback arena map bounds & shape checker
+Following on from the last code snippet, you can also combine it with various other checks, such as ensuring the knockback doesn't throw the player out of the map and land them in an AOE that will soon resolve.
+```c#
+var cactus = Module.FindComponent<NeedleStorm>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, a.Rotation)).ToList();
 
-                var sludgeVoidZones = Module.FindComponent<SludgeVoidZone>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, Size: 6.0f))
-                    .Concat(Module.FindComponent<Sludge1VoidZone>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, Size: 5.0f)))
-                    .Concat(Module.FindComponent<Sludge2VoidZone>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, Size: 4.0f)))
-                    .ToList();
+hints.AddForbiddenZone(p => {
+    var direction = (p - origin).Normalized();
+    var proj = p + direction * 20.0f;
 
-                hints.AddForbiddenZone(p => {
-                    var direction = (p - origin).Normalized();
-                    var proj = p + direction * 15.0f;
-
-                    if (!bounds.Contains(proj - center)) {
-                        return true;
-                    }
-
-                    foreach (var sludgeZone in sludgeVoidZones) {
-                        if (Intersect.RayCircle(p, direction, sludgeZone.Origin, sludgeZone.Size) <= 1000.0f) {
-                            return true;
-                        }
-                    }
-
-                    return false;
-                }, src.Activation);
-            }
-        }
-    }
-
+    return !bounds.Contains(proj - center) || cactus.Any(c => c.Shape.Check(proj, c.Origin, c.Rotation));
+}, src.Activation);
+```
 
 
 
