@@ -29,11 +29,35 @@ public override void OnEventCast(Actor caster, ActorCastEvent spell) {
 }
 ```
 
-// warning, ensure the equal check won't overlap with other positions or multiple aoes are not resolving at the same position, if this is a problem look at the other ways to remove aoes instead
+> [!CAUTION]
+> Ensure the `AlmostEqual` check doesn't overlap with other AOE positions or multiple AOEs resolving at the same position. If this is a problem look at the other ways to remove AOEs instead.
 
+## Removing AOEs by caster instance ID
+You can remove AOEs by the checking the caster instance ID of the cast.
+### Example
+```C#
+class Example(BossModule module) : Components.GenericAOEs(module) {
+    private List<(ulong casterID, AOEInstance aoeInstance)> aoes = [];
 
+    public override void OnCastStarted(Actor caster, ActorCastInfo spell) {
+        if (spell.Action.ID == (uint)AID.SpellExample) {
+            aoes.Add((caster.InstanceID, new(new AOEShapeCircle(10.0f), caster.Position, caster.Rotation, Module.CastFinishAt(spell))));
+        }
+    }
 
+    public override void OnEventCast(Actor caster, ActorCastEvent spell) {
+        if (spell.Action.ID == (uint)AID.SpellExample) {
+            var index = aoes.FindIndex(aoe => aoe.casterID == caster.InstanceID);
+            if (index >= 0) {
+                aoes.RemoveAt(index);
+            }
+        }
+    }
+}
+```
 
+> [!CAUTION]
+> Ensure the caster instance ID in the `OnCastStarted` method is the same as the one in `OnEventCast`; otherwise, this will not work, but this rarely happens.
 
-
-Removing aoes on eventcast using position - include other version of using caster instanceID as well, but put a warning saying this doesn't work if the event cast comes from a different caster which can happen
+> [!IMPORTANT]
+> VBM has to be done like the example shown above. BMR has a built-in casterID field for AOEs, so you don't need to store the casterID inside the `List<(ulong casterID, AOEInstance aoeInstance)> aoes = [];`
