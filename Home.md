@@ -1,3 +1,6 @@
-Omen data and other stuff there to get aoe size if unknown and knockback distance etc
-debug data and useful tips such as map size, stayMove hints
-Useful components that are common like the stack from DMU, tethers pair to players Talk about setting up slots use towers from DMU as a guide abstract class example if stuff is similar i na way look at dungeon one Talk about editing reference points of objects in list easily
+- Omen data and other sutff there to get aoe size if unknown and knockback distance etc, also include like figuring out explosion radius for AOEs that deal damage the closer you're etc + anything else that you can think off
+- Debug data and useful tips such as map size, stayMove hints
+- Useful components that are common like the stack from DMU, tethers pair to player
+- Talk about setting up slots use towers from DMU as a guide 
+- Abstract class example if stuff is similar in a way look at dungeon
+- Talk about editing reference points of object in list easily
