@@ -4,9 +4,9 @@ These are components that are commonly used but are not available as part of the
 ## Role stack
 ### Example
 ```C#
-sealed class SlapHappyBaits(BossModule module) : Components.GenericBaitStack(module) {
+sealed class Example(BossModule module) : Components.GenericBaitStack(module) {
     public override void OnCastStarted(Actor caster, ActorCastInfo spell) {
-        if (spell.Action.ID == (uint)AID.SlapHappyLeftHand) {
+        if (spell.Action.ID == (uint)AID.SpellExample) {
             var party = Raid.WithSlot(true, true, true);
             BitMask allowedTanks = default;
             BitMask allowedHealers = default;
@@ -64,19 +64,10 @@ sealed class SlapHappyBaits(BossModule module) : Components.GenericBaitStack(mod
                 }
             }
         }
-
-        if (spell.Action.ID == (uint)AID.SlapHappyRightHand) {
-            var target = WorldState.Actors.Find(caster.TargetID);
-            if (target == null) {
-                return;
-            }
-
-            CurrentBaits.Add(new(caster, target, new AOEShapeCone(100, 30.0f.Degrees())));
-        }
     }
 
     public override void OnEventCast(Actor caster, ActorCastEvent spell) {
-        if (spell.Action.ID is ((uint)AID.SlapHappyShockingImpactStack) or ((uint)AID.SlapHappyShockwaveRole)) {
+        if (spell.Action.ID is ((uint)AID.SpellExample)) {
             if (CurrentBaits.Count > 0) {
                 NumCasts++;
                 CurrentBaits.RemoveAt(0);
