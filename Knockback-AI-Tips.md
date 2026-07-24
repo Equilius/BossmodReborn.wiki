@@ -1,7 +1,7 @@
 # Knockback AI Tips
 ## Checking knockback arena map bounds
-### Example
-```c#
+### Example - Checking knockback arena map bounds
+```C#
 public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) {
     foreach (var src in Sources(slot, actor)) {
         if (!IsImmune(slot, src.Activation)) {
@@ -25,7 +25,7 @@ Following on from the last code snippet, you can also combine it with various ot
 - Ensuring the knockback doesn't throw the player out of the map as shown already
 - Ensuring the knockback doesn't throw the player into an AOE that will soon resolve
 ### Example
-```c#
+```C#
 var cactus = Module.FindComponent<NeedleStorm>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, a.Rotation)).ToList();
 
 hints.AddForbiddenZone(p => {
@@ -37,7 +37,7 @@ hints.AddForbiddenZone(p => {
 ```
 
 ## Checking knockback arena map bounds & going through AOEs
-Sometimes we will need to check to ensure the player is not thrown across an active voidzone AOE, as if the player passes over this active AOE they will be left with a debuff (damage-down, DOT, etc). This can be achieved by using `Intersect.RayRect` method or similar ones for that specific shape type.
+Sometimes we will need to check to ensure the player is not thrown across an active voidzone AOE; if the player passes over this AOE, they will be left with a debuff (damage-down, DOT, etc.). This can be achieved by using `Intersect.RayRect` method or similar ones for that specific shape type.
 ### Example
 ```C#
 public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) {
@@ -70,8 +70,6 @@ public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignme
 
 
 
-- voidzones for AI using RayInteract for checking if we go over an AOE
-- making knockback AI check
 - Removing aoes on eventcast using position - include other version of using caster instanceID as well, but put a warning saying this doesn't work if the event cast comes from a different caster which can happen
 - Omen data and other stuff there to get aoe size if unknown and knockback distance etc
 - debug data and useful tips such as map size, stayMove hints
