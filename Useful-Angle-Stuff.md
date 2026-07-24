@@ -1,7 +1,7 @@
 ## Tower order starting north, going clockwise
 ### Example
 ```C#
-allTowers.Sort(delegate (a,  b) {
+allTowers.Sort(delegate (x,  y) {
     var north = Angle.AnglesCardinals[2];
     var xAngle = (a.Position - Arena.Center).ToAngle();
     var yAngle = (b.Position - Arena.Center).ToAngle();
