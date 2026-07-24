@@ -3,7 +3,7 @@ It's very common for components to clear up a group of AOEs by just listening fo
 
 ### Example
 For context, some components will clean up a group of AOEs like this, where maybe 8 small AOE puddles resolve at the same time.
-```c#
+```C#
 public override void OnEventCast(Actor caster, ActorCastEvent spell) {
     if ((AID)spell.Action.ID == AID.SpellExample) {
         aoes.Clear();
@@ -15,13 +15,23 @@ public override void OnEventCast(Actor caster, ActorCastEvent spell) {
 > [!TIP]
 > Again, it's completely fine to remove AOEs with a single event cast; I just dislike it.
 
-
-
-
+# AOEs removal preferred methods
 ## Removing AOEs by position
-Remo
+You can remove AOEs by position, which will allow you to correctly remove that single AOE at the specific position.
+### Example
+```C#
+public override void OnEventCast(Actor caster, ActorCastEvent spell) {
+    if (spell.Action.ID == (uint)AID.SpellExample) {
+        if (aoes.Count > 0) {
+            aoes.RemoveAll(aoe => aoe.Origin.AlmostEqual(caster.Position, 1));
+        }
+    }
+}
+```
 
-Removing AOEs by position can be a good way to clean up AOEs created by components, as it will allow you to correctly remove that single at the specific position
+// warning, ensure the equal check won't overlap with other positions or multiple aoes are not resolving at the same position, if this is a problem look at the other ways to remove aoes instead
+
+
 
 
 
