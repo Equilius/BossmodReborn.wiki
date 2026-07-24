@@ -1,5 +1,5 @@
 ## Common way of cleaning up AOEs
-It's very common for components to clear up a group of AOEs by just listening for a single event cast to remove all the AOEs at the same time, since they resolve at essentially the same time. While this is generally a completely fine way of cleaning up AOEs, I dislike it for multiple reasons since I think we should only remove that particular AOE when it actually resolves.
+It's very common for components to clear up a group of AOEs by just listening for a single event cast to remove all the AOEs at the same time, since they resolve at essentially the same time. While this is generally a completely fine way of cleaning up AOEs, I dislike it for multiple reasons since I think we should only remove that particular AOE when it actually resolves; sometimes this can be an easier way to clean up AOEs.
 
 ### Example
 For context, some components will clean up a group of AOEs like this, where maybe 8 small AOE puddles resolve at the same time.
@@ -13,7 +13,7 @@ public override void OnEventCast(Actor caster, ActorCastEvent spell) {
 ```
 
 > [!TIP]
-> Again, it's completely fine to remove AOEs with a single event cast; I just dislike it.
+> Again, it's completely fine to remove AOEs with a single event cast!
 
 # AOEs removal preferred methods
 ## Removing AOEs by position
