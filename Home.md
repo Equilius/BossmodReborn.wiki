@@ -1,4 +1,46 @@
-Start working on a wiki of useful tips
+# Knockback AI Tips
+## Checking knockback arena map bounds
+
+```c#
+public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) {
+
+}
+```
+
+    public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) {
+        foreach (var src in Sources(slot, actor)) {
+            if (!IsImmune(slot, src.Activation)) {
+                var origin = src.Origin;
+                var center = Arena.Center;
+                var bounds = Arena.Bounds;
+
+                var sludgeVoidZones = Module.FindComponent<SludgeVoidZone>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, Size: 6.0f))
+                    .Concat(Module.FindComponent<Sludge1VoidZone>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, Size: 5.0f)))
+                    .Concat(Module.FindComponent<Sludge2VoidZone>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, Size: 4.0f)))
+                    .ToList();
+
+                hints.AddForbiddenZone(p => {
+                    var direction = (p - origin).Normalized();
+                    var proj = p + direction * 15.0f;
+
+                    if (!bounds.Contains(proj - center)) {
+                        return true;
+                    }
+
+                    foreach (var sludgeZone in sludgeVoidZones) {
+                        if (Intersect.RayCircle(p, direction, sludgeZone.Origin, sludgeZone.Size) <= 1000.0f) {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                }, src.Activation);
+            }
+        }
+    }
+
+
+
 
 - voidzones for AI using RayInteract for checking if we go over an AOE
 - making knockback AI check
