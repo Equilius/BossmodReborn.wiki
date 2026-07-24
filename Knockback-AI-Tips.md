@@ -26,14 +26,24 @@ Following on from the last code snippet, you can also combine it with various ot
 - Ensuring the knockback doesn't throw the player into an AOE that will soon resolve
 ### Example
 ```C#
-var cactus = Module.FindComponent<NeedleStorm>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, a.Rotation)).ToList();
+public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) {
+    foreach (var src in Sources(slot, actor)) {
+        if (!IsImmune(slot, src.Activation)) {
+            var origin = src.Origin;
+            var center = Arena.Center;
+            var bounds = Arena.Bounds;
 
-hints.AddForbiddenZone(p => {
-    var direction = (p - origin).Normalized();
-    var proj = p + direction * 20.0f;
+            var cactus = Module.FindComponent<NeedleStorm>()!.ActiveAOEs(slot, actor).Select(a => (a.Origin, a.Shape, a.Rotation)).ToList();
 
-    return !bounds.Contains(proj - center) || cactus.Any(c => c.Shape.Check(proj, c.Origin, c.Rotation));
-}, src.Activation);
+            hints.AddForbiddenZone(p => {
+                var direction = (p - origin).Normalized();
+                var proj = p + direction * 20.0f;
+
+                return !bounds.Contains(proj - center) || cactus.Any(c => c.Shape.Check(proj, c.Origin, c.Rotation));
+            }, src.Activation);
+        }
+    }
+}
 ```
 
 ## Checking knockback arena map bounds & going through AOEs
