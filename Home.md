@@ -6,4 +6,3 @@ TODO
 - Debug data and useful tips such as map size, stayMove hints
 - Abstract class example if stuff is similar in a way look at dungeon
 - Talk about editing reference points of object in list easily
-- Angle of towers method to easily get them in order
