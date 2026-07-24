@@ -1,6 +1,6 @@
 # Knockback AI Tips
 ## Checking knockback arena map bounds
-### Example - Checking knockback arena map bounds
+### Example
 ```C#
 public override void AddAIHints(int slot, Actor actor, PartyRolesConfig.Assignment assignment, AIHints hints) {
     foreach (var src in Sources(slot, actor)) {
